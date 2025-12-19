@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAS-LUX • Fast Food Moderne</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Poppins',sans-serif;background:#fff;overflow-x:hidden;}
+    header{background:#ffcc00;padding:15px 0;box-shadow:0 3px 15px rgba(0,0,0,.1);}
+    .logo{font-size:26px;font-weight:700;color:#000;}
+    .section-title{text-align:center;font-weight:700;font-size:32px;margin:60px 0 30px;}
+    .menu-card{border:none;border-radius:18px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.1);transition:.3s;}    
+    .menu-card:hover{transform:translateY(-6px);}
+    .menu-card img{height:200px;object-fit:cover;}
+    .btn-add{background:#000;color:#ffcc00;font-weight:600;width:100%;border-radius:0;padding:12px;}
+    .btn-add:hover{background:#111;}
+    .whatsapp-btn{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;padding:15px 18px;border-radius:50%;font-size:26px;z-index:1000;box-shadow:0 6px 18px rgba(0,0,0,.2);}    
+    footer{background:#000;color:#fff;padding:40px 0;text-align:center;margin-top:60px;}
+    .hero{position:relative;width:100%;height:60vh;background:url("image/restaurant.jpg") center/cover no-repeat;}
+    .hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);}
+    .hero-content{position:relative;z-index:2;color:white;}
+    .btn-order{background:#e67e22;color:white;padding:12px 25px;border-radius:30px;font-weight:bold;text-decoration:none;transition:0.3s;}
+    .btn-order:hover{background:#d35400;}
+ /* 🌄 Arrière-plan de la section */
+  #authSection {
+    background: url("image/auth (2).jpg") center/cover no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    backdrop-filter: blur(3px);
+  }
+
+  /* 🧱 Boîte de connexion et d’inscription */
+  .auth-box {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    padding: 30px;
+    width: 100%;
+    max-width: 400px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .auth-box h2 {
+    font-weight: 700;
+    margin-bottom: 25px;
+  }
+
+  .btn-auth {
+    background: #ffcc00;
+    font-weight: 600;
+    color: #000;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+  }
+
+  .btn-auth:hover {
+    background: #f1b800;
+  }
+
+  .toggle-link {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #007bff;
+    cursor: pointer;
+  }
+
+  .toggle-link:hover {
+    text-decoration: underline;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+    
+  </style>
+</head>
+<body>
+
+<!-- 🔐 SECTION AUTHENTIFICATION -->
+<section id="authSection">
+  <div class="auth-box" id="loginBox">
+    <h2 class="text-center">🍔 Connexion</h2>
+    <form id="loginForm">
+      <div class="mb-3">
+        <label class="form-label">Nom d'utilisateur</label>
+        <input type="text" id="loginUsername" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Mot de passe</label>
+        <input type="password" id="loginPassword" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-auth">Se connecter</button>
+      <span class="toggle-link" onclick="toggleForms()">Créer un compte</span>
+    </form>
+  </div>
+
+  <div class="auth-box" id="registerBox" style="display:none;">
+    <h2 class="text-center">Créer un compte 🧾</h2>
+    <form id="registerForm">
+      <div class="mb-3">
+        <label class="form-label">Nom d'utilisateur</label>
+        <input type="text" id="registerUsername" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Mot de passe</label>
+        <input type="password" id="registerPassword" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-auth">Créer un compte</button>
+      <span class="toggle-link" onclick="toggleForms()">Déjà un compte ? Se connecter</span>
+    </form>
+  </div>
+</section>
+
+<script>
+  function toggleForms() {
+    const loginBox = document.getElementById("loginBox");
+    const registerBox = document.getElementById("registerBox");
+    loginBox.style.display = loginBox.style.display === "none" ? "block" : "none";
+    registerBox.style.display = registerBox.style.display === "none" ? "block" : "none";
+  }
+</script>
+
+<!-- 🍔 SITE PRINCIPAL -->
+<main id="siteContent" style="display:none;">
+  <header class="text-center">
+  <div class="d-flex justify-content-between align-items-center container">
+    <!-- Logo -->
+    <div class="logo fw-bold fs-4">FAS-LUX 🍔🔥</div>
+
+    <!-- Boutons à droite -->
+    <div class="d-flex align-items-center gap-3">
+      <a href="membre.html" class="btn btn-outline-dark fw-bold">👥 Nos Membres</a>
+      <button class="btn btn-dark fw-bold" onclick="logout()">Déconnexion</button>
+    </div>
+  </div>
+
+  <!-- Bouton spécial fixe (en bas à droite) -->
+  <button id="colorButton" class="btn btn-warning fw-bold" style="
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    border-radius: 50px;
+    padding: 10px 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  ">🌈 FAS-LUX</button>
+</header>
+
+  <section class="hero d-flex align-items-center justify-content-center text-center">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Fast-Food Afro • Saveurs Authentiques</h1>
+      <p class="lead mb-4">Burgers, Poulet braisé, Shawarma & Plats Africains épicés</p>
+      <a href="#menu" class="btn btn-order">Commander maintenant</a>
+    </div>
+  </section>
+
+  <section id="menu" class="container">
+    <h2 class="section-title">Notre Menu</h2>
+    <div class="row g-4">
+      <!-- Exemple de plat -->
+      <div class="col-md-4">
+        <div class="menu-card">
+          <img src="image/burger royal africain.jpg" class="w-100" alt="Burger Africain">
+          <div class="p-3">
+            <h5 class="fw-bold">Burger Royal Africain</h5>
+            <p>Steak épicé, sauce maison, fromage fondant</p>
+            <button class="btn-add" onclick="prepareOrder('Burger Royal Africain')">Ajouter • 3500 CFA</button>
+          </div>
+        </div>
+      </div>
+       
+    <div class="col-md-4">
+      <div class="menu-card">
+      <img src="image/poulet braisé premium.jpg"  class="w-100" alt="Poulet Braisé">
+        <div class="p-3">
+          <h5 class="fw-bold">Poulet Braisé Premium</h5>
+          <p>Mariné 24h, braisé au charbon, piment Nigeria</p>
+          <button class="btn-add" onclick="prepareOrder('Poulet Braisé Premium')">Ajouter • 5000 CFA</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="menu-card">
+        <img src="image/shawarma africain.jpg"  class="w-100" alt="Shawarma Africain">
+        <div class="p-3">
+          <h5 class="fw-bold">Shawarma Africain</h5>
+          <p>Poulet épicé, frites, sauce piquante maison</p>
+          <button class="btn-add" onclick="prepareOrder('Shawarma Africain')">Ajouter • 2500 CFA</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+<div class="col-md-4">
+  <div class="menu-card">
+    <img src="image/thebou dieune royal.jpg"  class="w-100" alt="Thiebou Dieune">
+    <div class="p-3">
+      <h5 class="fw-bold">Thiebou Dieune Royal</h5>
+      <p>Riz au poisson sénégalais, légumes frais & sauce traditionnelle</p>
+      <button class="btn-add" onclick="prepareOrder('Thiebou Dieune Royal')">Ajouter • 3500 CFA</button>
+    </div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="col-md-4">
+  <div class="menu-card">
+    <img src="image/mafé boeuf ml.jpg"  class="w-100" alt="Yassa Poulet">
+    <div class="p-3">
+      <h5 class="fw-bold">Poulet Yassa Citronné</h5>
+      <p>Poulet mariné au citron & oignons caramélisés</p>
+      <button class="btn-add" onclick="prepareOrder('Poulet Yassa Citronné')">Ajouter • 3500 CFA</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- 6 -->
+<div class="col-md-4">
+  <div class="menu-card">
+    <img src="image/poulet yassa citronné.jpg" class="w-100" alt="Mafé Boeuf">
+    <div class="p-3">
+      <h5 class="fw-bold">Mafé Boeuf 🇲🇱</h5>
+      <p>Ragoût de viande à la pâte d’arachide, riz parfumé</p>
+      <button class="btn-add" onclick="prepareOrder('Mafé Boeuf')">Ajouter • 3500 CFA</button>
+    </div>
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="col-md-4">
+  <div class="menu-card">
+    <img src="image/dibi.jpg"  class="w-100" alt="Dibi">
+    <div class="p-3">
+      <h5 class="fw-bold">Dibi Agneau</h5>
+      <p>Agneau grillé, oignons & piment doux</p>
+      <button class="btn-add" onclick="prepareOrder('Dibi Agneau')">Ajouter • 5000 CFA</button>
+    </div>
+  </div>
+</div>
+
+<!-- 8 -->
+<div class="col-md-4">
+  <div class="menu-card">
+  <img src="image/brochette.jpg"  class="w-100" alt="Brochettes BBQ">
+    <div class="p-3">
+      <h5 class="fw-bold">Brochettes BBQ Mix</h5>
+      <p>Viande & poulet grillés, sauce piquante</p>
+      <button class="btn-add" onclick="prepareOrder('Brochettes BBQ Mix')">Ajouter • 4500 CFA</button>
+    </div>
+  </div>
+</div>
+
+<!-- 9 -->
+<div class="col-md-4">
+  <div class="menu-card">
+    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800" class="w-100" alt="Salade Africaine">
+    <div class="p-3">
+      <h5 class="fw-bold">Salade Africaine</h5>
+      <p>Légumes frais, avocat, poulet grillé</p>
+      <button class="btn-add" onclick="prepareOrder('Salade Africaine')">Ajouter • 3000 CFA</button>
+    </div>
+  </div>
+</div>
+
+<!-- 10 -->
+<div class="col-md-4">
+  <div class="menu-card">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800" class="w-100" alt="Poisson Grillé">
+    <div class="p-3">
+      <h5 class="fw-bold">Poisson Grillé</h5>
+      <p>Poisson entier braisé & légumes</p>
+      <button class="btn-add" onclick="prepareOrder('Poisson Grillé')">Ajouter • 5500 CFA</button>
+    </div>
+  </div>
+</div>
+
+<!-- 11 -->
+<div class="col-md-4">
+  <div class="menu-card">
+    <img src="image/soupou kadia.jpg"  class="w-100" alt="Soupou Kandia">
+    <div class="p-3">
+      <h5 class="fw-bold">Soupou Kandia</h5>
+      <p>Gombo, huile de palme, poisson & riz blanc</p>
+      <button class="btn-add" onclick="prepareOrder('Soupou Kandia')">Ajouter • 3500 CFA</button>
+    </div>
+  </div>
+</div>
+
+<!-- 12 -->
+<div class="col-md-4">
+  <div class="menu-card">
+    <img src="image/domoda.jpg"  class="w-100" alt="Domoda">
+    <div class="p-3">
+      <h5 class="fw-bold">Domoda Boulettes</h5>
+      <p>Sauce tomate épicée & boulettes de viande</p>
+      <button class="btn-add" onclick="prepareOrder('Domoda Boulettes')">Ajouter • 3500 CFA</button>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </section>
+
+  <!-- ✅ FORM COMMANDE -->
+  <div class="container my-5" id="formOrder" style="display:none; max-width:500px;">
+    <h3 class="text-center mb-3">Finaliser ma commande 📝</h3>
+    <form id="orderForm">
+      <div class="mb-2"><label class="form-label">Nom complet</label><input type="text" class="form-control" id="clientName" required></div>
+      <div class="mb-2"><label class="form-label">Téléphone</label><input type="text" class="form-control" id="clientPhone" required></div>
+      <div class="mb-2"><label class="form-label">Adresse</label><input type="text" class="form-control" id="clientAddress" required></div>
+      <div class="mb-2"><label class="form-label">CNI (optionnel)</label><input type="text" class="form-control" id="clientCNI"></div>
+      <div class="mb-2"><label class="form-label">Quantité</label><input type="number" class="form-control" id="quantity" value="1" min="1" required></div>
+      <div class="mb-2"><label class="form-label">Commande</label><input type="text" class="form-control" id="orderDesc" readonly></div>
+      <button type="submit" class="btn btn-warning w-100 mt-3 fw-bold">📦 Envoyer la commande</button>
+    </form>
+  </div>
+
+
+<!-- 🌀 Script animation multicolore -->
+<script>
+  const btn = document.getElementById("colorButton");
+
+  btn.addEventListener("click", () => {
+    // Crée un calque d’animation
+    const overlay = document.createElement("div");
+    overlay.style.position = "fixed";
+    overlay.style.top = 0;
+    overlay.style.left = 0;
+    overlay.style.width = "100%";
+    overlay.style.height = "100%";
+    overlay.style.zIndex = 999;
+    overlay.style.pointerEvents = "none";
+    overlay.style.animation = "rainbow 1s infinite";
+    document.body.appendChild(overlay);
+
+    // Supprimer après 15 secondes
+    setTimeout(() => {
+      overlay.remove();
+    }, 15000);
+  });
+
+  // 🌈 Animation des couleurs
+  const style = document.createElement("style");
+  style.innerHTML = `
+    @keyframes rainbow {
+      0% { background: rgba(255,0,0,0.3); }
+      14% { background: rgba(255,127,0,0.3); }
+      28% { background: rgba(255,255,0,0.3); }
+      42% { background: rgba(0,255,0,0.3); }
+      57% { background: rgba(0,0,255,0.3); }
+      71% { background: rgba(75,0,130,0.3); }
+      85% { background: rgba(148,0,211,0.3); }
+      100% { background: rgba(255,0,0,0.3); }
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+
+  <a class="whatsapp-btn" target="_blank" href="https://wa.me/221784650479">💬</a>
+  <!-- 🎵 Bouton Audio -->
+<button id="musicButton" class="btn btn-primary fw-bold" style="
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1000;
+  border-radius: 50px;
+  padding: 10px 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+">
+  ▶️  Musique
+</button>
+<!-- 🔊 Audio caché -->
+<audio id="backgroundAudio" src="image/Chris_Brown_-_Call_Me_Every_Day_(Official_Video)_ft._Wizkid(128kbps).mp3"></audio>
+
+<script>
+  const button = document.getElementById("musicButton");
+  const audio = document.getElementById("backgroundAudio");
+  let playing = false;
+
+  button.addEventListener("click", () => {
+    if (!playing) {
+      audio.play();
+      button.innerHTML = "⏸️ pause";
+      button.classList.remove("btn-primary");
+      button.classList.add("btn-danger");
+      playing = true;
+    } else {
+      audio.pause();
+      button.innerHTML = "▶️  musique";
+      button.classList.remove("btn-danger");
+      button.classList.add("btn-primary");
+      playing = false;
+    }
+  });
+</script>
+  <footer>© 2025 FAS-LUX — Fast Food Moderne Sénégal</footer>
+</main>
+<script>
+  // --- Afficher le formulaire ---
+  function prepareOrder(item) {
+    document.getElementById('formOrder').style.display = 'block';
+    document.getElementById('orderDesc').value = item;
+    window.scrollTo({ top: document.getElementById('formOrder').offsetTop, behavior: 'smooth' });
+  }
+
+  // --- Envoi de la commande ---
+  document.getElementById('orderForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const data = {
+      nom_client: document.getElementById('clientName').value,
+      telephone: document.getElementById('clientPhone').value,
+      adresse: document.getElementById('clientAddress').value,
+      cni: document.getElementById('clientCNI').value,
+      quantite: document.getElementById('quantity').value,
+      commande: document.getElementById('orderDesc').value
+    };
+
+    try {
+      const response = await fetch('http://localhost:3000/api/commandes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+      alert(result.message);
+
+      // ✅ Message WhatsApp
+      const whatsappMsg =
+        `🛍️ *Nouvelle Commande FAS-LUX*\n\n` +
+        `👤 Nom: ${data.nom_client}\n` +
+        `📞 Téléphone: ${data.telephone}\n` +
+        `📍 Adresse: ${data.adresse}\n` +
+        (data.cni ? `🪪 CNI: ${data.cni}\n` : "") +
+        `🍔 Commande: ${data.commande}\n` +
+        `🔢 Quantité: ${data.quantite}\n\n` +
+        `Merci pour votre confiance 🙏`;
+
+      // ✅ Redirection vers WhatsApp
+      const whatsappURL = `https://wa.me/221784650479?text=${encodeURIComponent(whatsappMsg)}`;
+      window.location.href = whatsappURL;
+
+      e.target.reset();
+      document.getElementById('formOrder').style.display = 'none';
+    } catch (error) {
+      console.error('❌ Erreur lors de l’envoi :', error);
+      alert("Erreur lors de l’envoi de la commande !");
+    }
+  });
+</script>
+
+
+<script>
+  // Basculer entre les formulaires
+  function toggleForms() {
+    document.getElementById("loginBox").style.display =
+      document.getElementById("loginBox").style.display === "none" ? "block" : "none";
+    document.getElementById("registerBox").style.display =
+      document.getElementById("registerBox").style.display === "none" ? "block" : "none";
+  }
+
+  // --- Connexion ---
+  document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const username = loginUsername.value.trim();
+    const password = loginPassword.value.trim();
+    const userData = JSON.parse(localStorage.getItem("faslux_user"));
+    if (!userData) { alert("⚠️ Aucun compte trouvé !"); toggleForms(); return; }
+    if (userData.username === username && userData.password === password){
+      alert("✅ Bienvenue " + username + " !");
+      localStorage.setItem("faslux_loggedin","true");
+      showSite();
+    } else alert("❌ Identifiants incorrects !");
+  });
+
+  // --- Inscription ---
+  document.getElementById("registerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const username = registerUsername.value.trim();
+    const password = registerPassword.value.trim();
+    if (username === "" || password === "") return alert("Veuillez remplir tous les champs !");
+    localStorage.setItem("faslux_user", JSON.stringify({ username, password }));
+    localStorage.setItem("faslux_loggedin","true");
+    alert("🎉 Compte créé avec succès !");
+    showSite();
+  });
+
+  // --- Afficher le site si connecté ---
+  function showSite(){
+    document.getElementById("authSection").style.display="none";
+    document.getElementById("siteContent").style.display="block";
+  }
+
+  // --- Déconnexion ---
+  function logout(){
+    localStorage.removeItem("faslux_loggedin");
+    document.getElementById("siteContent").style.display="none";
+    document.getElementById("authSection").style.display="flex";
+  }
+
+  // --- Vérifie session au chargement ---
+  window.onload = () => {
+    const loggedIn = localStorage.getItem("faslux_loggedin");
+    if (loggedIn === "true") showSite();
+  };
+
+  // --- Préparation commande ---
+  function prepareOrder(item){
+    formOrder.style.display="block";
+    orderDesc.value=item;
+    window.scrollTo({top:formOrder.offsetTop,behavior:"smooth"});
+  }
+</script>
+
+
+</body>
+</html>
